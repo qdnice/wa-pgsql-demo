@@ -1,14 +1,11 @@
 <?php
 $config = require __DIR__ . '/config.php';
+require __DIR__ . '/bootstrap.php';
 $id = (int)($_GET['id'] ?? 0);
 $post = null;
 $error = '';
 try {
-    $pdo = new PDO(
-        sprintf('pgsql:host=%s;port=%d;dbname=%s', $config['host'], $config['port'], $config['database']),
-        $config['user'], $config['password'],
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
-    );
+    $pdo = pg_demo_pdo($config);
     $stmt = $pdo->prepare('SELECT id, title, content, author, tag, created_at FROM posts WHERE id = ?');
     $stmt->execute([$id]);
     $post = $stmt->fetch();
