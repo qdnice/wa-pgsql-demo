@@ -1,17 +1,13 @@
 <?php
 $config = require __DIR__ . '/config.php';
+require __DIR__ . '/bootstrap.php';
 $error = '';
 $ok = isset($_GET['ok']);
 $posts = [];
 $pdo = null;
 
 try {
-    $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s', $config['host'], $config['port'], $config['database']);
-    $pdo = new PDO($dsn, $config['user'], $config['password'], [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false,
-    ]);
+    $pdo = pg_demo_pdo($config);
     $pdo->exec("CREATE TABLE IF NOT EXISTS posts (
         id SERIAL PRIMARY KEY,
         title VARCHAR(120) NOT NULL,
